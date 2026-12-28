@@ -52,4 +52,21 @@
           grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
         }
       }
-     
+      @media (max-width: 600px) {
+        .grid {
+          grid-template-columns: 1fr; /* 1 column for mobile */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Responsive Product Grid</h2>
+    
+    <div class="grid">
+      <div class="card">
+        <img src="https://via.placeholder.com/200x150" alt="Product 1" />
+        <h3>Product 1</h3>
+        <p>High-quality item with great features.</p>
+        <p class="price">₹499</p>
+      </div>
+      
