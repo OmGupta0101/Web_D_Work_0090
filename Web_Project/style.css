@@ -1,0 +1,142 @@
+/* ---------- Colour theme: teal + coral ----------
+   Deep teal  #0B3B3C  : header, footer, trust and calm (60-30-10 "30")
+   Coral      #D93B30  : buttons only, the single high-contrast action colour ("10")
+   Mint       #7FE3C4  : small highlights (logo, cart count)
+   Light grey #F1F5F4  : page background ("60")
+   Green      #0B7A55  : discounts and free-delivery text                   */
+:root{
+  --brand:#0B3B3C; --brand-2:#14504F; --cta:#D93B30; --cta-d:#B92F26;
+  --mint:#7FE3C4; --green:#0B7A55; --page:#F1F5F4; --white:#fff;
+  --ink:#16282A; --muted:#5C6E70; --line:#D8E1E0; --link:#0F6E73;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--page);color:var(--ink);line-height:1.45}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+
+/* ---------- Header ---------- */
+.header{background:var(--brand);color:#fff;position:sticky;top:0;z-index:30}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 2vw}
+.logo{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.logo span{color:var(--mint)}
+.hlink{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}
+.hlink small{color:#A9C7C5;font-size:.72rem}
+.hlink b{font-size:.9rem}
+.hlink:hover,.cart:hover{outline:1px solid #fff;outline-offset:4px;border-radius:2px}
+.search{flex:1;display:flex;min-width:0;border-radius:6px;overflow:hidden}
+.search select{background:#E3EEEC;border:0;padding:0 .6rem;font:inherit;font-size:.85rem;color:var(--ink)}
+.search input{flex:1;min-width:0;border:0;padding:.7rem .9rem;font:inherit}
+.search input:focus{outline:none}
+.search button{background:var(--cta);border:0;padding:0 1.3rem;font:700 .95rem var(--font);color:#fff;cursor:pointer}
+.search button:hover{background:var(--cta-d)}
+.search:focus-within{box-shadow:0 0 0 3px var(--mint)}
+.cart{font-weight:700;display:flex;align-items:center;gap:.4rem}
+.count{background:var(--mint);color:var(--brand);border-radius:999px;padding:0 .5rem;font-size:.85rem}
+.cats{display:flex;gap:1.4rem;background:var(--brand-2);padding:.5rem 2vw;overflow-x:auto;white-space:nowrap;font-size:.9rem}
+.cats a:hover{color:var(--mint)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-block;background:var(--cta);color:#fff;font:700 .95rem var(--font);
+  padding:.7rem 1.4rem;border:0;border-radius:6px;cursor:pointer;text-align:center}
+.btn:hover{background:var(--cta-d)}
+.btn-sm{width:100%;padding:.55rem;font-size:.88rem;margin-top:auto}
+
+
+.hero{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:1rem;padding:1rem 2vw 0}
+.banner{grid-row:span 2;background:linear-gradient(120deg,#0B3B3C 0%,#1C7C7A 100%);color:#fff;
+  border-radius:8px;padding:3rem;display:flex;flex-direction:column;justify-content:center;
+  align-items:flex-start;gap:.9rem;min-height:300px}
+.banner h1{font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.12;max-width:16ch}
+.banner p{color:#D3E8E6;max-width:40ch}
+.chip{background:var(--mint);color:var(--brand)!important;font-weight:700;font-size:.8rem;padding:.15rem .7rem;border-radius:4px}
+.promo{border-radius:8px;padding:1.3rem 1.5rem;display:flex;flex-direction:column;justify-content:center;color:var(--brand)}
+.promo h2{font-size:1.25rem}
+.promo p{font-size:.9rem}
+.pr1{background:#FFD9D3}.pr2{background:#CDEFE3}
+.promo:hover{filter:brightness(.96)}
+
+/* ---------- Category tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;padding:1rem 2vw}
+.tiles a{background:var(--white);border-radius:8px;padding:1rem;text-align:center;font-weight:600;font-size:.92rem}
+.tiles a:hover{box-shadow:0 4px 14px rgba(11,59,60,.14)}
+.tiles img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto .6rem}
+
+/* ---------- Product pictures ----------
+   Any photo size works: it is cropped to a neat square.
+   To show the whole photo instead of cropping, change "cover" to "contain". */
+.pic{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#E3EEEC}
+.pic img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:.5rem;left:.5rem;background:var(--brand);color:#fff;
+  font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:3px}
+
+/* ---------- Sections ---------- */
+.block{background:var(--white);margin:1rem 2vw;padding:1.3rem;border-radius:8px}
+.block-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem}
+.block-head h2{font-size:1.3rem}
+.block-head a{color:var(--link);font-size:.9rem}
+.block-head a:hover{text-decoration:underline}
+
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:1rem;overflow-x:auto;padding-bottom:.5rem}
+.deal h3{font-size:.92rem;font-weight:500;margin:.55rem 0 .2rem}
+.off{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:.8rem;padding:.1rem .5rem;border-radius:3px;margin-top:.5rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;gap:.35rem;border:1px solid var(--line);border-radius:8px;padding:.8rem}
+.card:hover{box-shadow:0 4px 16px rgba(11,59,60,.14)}
+.card h3{font-size:.95rem;font-weight:500;line-height:1.35;margin-top:.3rem;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.card:hover h3{color:var(--link)}
+.rate{font-size:.85rem;color:var(--muted)}
+.stars{--r:4;display:inline-block;font-size:1rem;letter-spacing:1px;
+  background:linear-gradient(90deg,#F5A300 calc(var(--r)/5*100%),#CBD6D5 0);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stars::before{content:"★★★★★"}
+.price{font-size:1.15rem;font-weight:700}
+.price s{font-size:.85rem;font-weight:400;color:var(--muted)}
+.price b{font-size:.85rem;color:var(--green)}
+.ship{font-size:.82rem;color:var(--green);font-weight:600}
+
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:0 2vw 1rem}
+.trust div{background:var(--white);border-radius:8px;padding:1rem 1.2rem;display:flex;flex-direction:column}
+.trust b{color:var(--brand)}
+.trust span{font-size:.85rem;color:var(--muted)}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--brand);color:#fff}
+.top{display:block;text-align:center;background:var(--brand-2);padding:.9rem;font-size:.9rem}
+.top:hover{background:#1B6563}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:2.5rem 6vw}
+.cols h4{margin-bottom:.7rem}
+.cols a{display:block;color:#B5D0CE;font-size:.9rem;margin-bottom:.4rem}
+.cols a:hover{color:#fff;text-decoration:underline}
+.copy{text-align:center;color:#8FB2B0;font-size:.82rem;padding:1.2rem;border-top:1px solid #1F5654}
+.copy .logo{font-size:1.1rem;margin-right:.6rem;color:#fff}
+
+/* ---------- Cart drawer ---------- */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--white);
+  padding:1.8rem;display:flex;flex-direction:column;gap:1rem;z-index:50;visibility:hidden;
+  transform:translateX(110%);transition:transform .3s;box-shadow:-10px 0 40px rgba(11,59,60,.28)}
+.drawer:target{transform:none;visibility:visible}
+.drawer .btn{margin-top:auto}
+.x{align-self:flex-end;font-weight:600;text-decoration:underline}
+.note{color:var(--muted);font-size:.88rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .hlink{display:none}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .trust,.cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .bar{flex-wrap:wrap}
+  .search{order:3;flex-basis:100%}
+  .hero{grid-template-columns:1fr;grid-template-rows:auto}
+  .banner{grid-row:auto;padding:2rem 1.5rem}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .trust,.cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drawer{transition:none}}
